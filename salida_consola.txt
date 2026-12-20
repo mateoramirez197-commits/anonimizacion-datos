@@ -1,0 +1,39 @@
+=== 1. DATOS ORIGINALES (primeras filas) ===
+     nombre     cedula  edad genero codigo_postal  diagnostico  salario
+Persona0000 1018032585    37      M        100201     Diabetes   945.68
+Persona0001 1079656044    50      M        100150 Hipertensión   877.73
+Persona0002 1068911436    69      F        100150      Ninguno   654.40
+Persona0003 1049499059    41      F        100150     Diabetes   597.19
+Persona0004 1048971371    48      M        100102 Hipertensión   626.22
+
+k-anonimato original: 1
+Riesgo de reidentificación promedio: 0.596
+
+=== 2. TRAS SEUDONIMIZAR (nombre y cédula eliminados) ===
+id_seudonimo  edad genero codigo_postal  diagnostico  salario
+811d57a88612    37      M        100201     Diabetes   945.68
+c815a9f3cc47    50      M        100150 Hipertensión   877.73
+defe5271d730    69      F        100150      Ninguno   654.40
+k-anonimato: 1  (los QI aún permiten reidentificar)
+
+=== 3. TRAS GENERALIZAR (edad en rangos, CP truncado) ===
+id_seudonimo  edad genero codigo_postal  diagnostico  salario
+811d57a88612 30-39      M        1002**     Diabetes   945.68
+c815a9f3cc47 50-59      M        1001** Hipertensión   877.73
+defe5271d730 60-69      F        1001**      Ninguno   654.40
+k-anonimato: 3
+Riesgo promedio: 0.028
+
+=== 4. k-ANONIMATO CON k >= 5 (supresión de clases pequeñas) ===
+Registros: 1000 -> 997 (0.3% suprimido)
+k-anonimato: 7 | l-diversidad: 4
+Riesgo promedio: 0.0271
+
+=== 5. PRIVACIDAD DIFERENCIAL (Laplace) ===
+Conteo real de 'Diabetes': 159 | salario medio real: 653.58
+  epsilon=0.01  conteo DP=   192.0  media DP=  671.01
+  epsilon=0.1   conteo DP=   145.1  media DP=  649.23
+  epsilon=1.0   conteo DP=   158.5  media DP=  655.71
+  epsilon=10.0  conteo DP=   159.0  media DP=  653.77
+
+CSV guardado en data/dataset_anonimizado.csv (los gráficos se generan con graficos.py)
